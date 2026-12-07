@@ -1,0 +1,62 @@
+Area,ISO 3 code,Area type,Latest available date,EV fleet (vehicles),EV fleet electricity demand (GWh per year),Oil displaced (thousand barrels of oil equivalent per year),Value of oil displaced (USD million per year),Brent price 6-month average (USD/bbl)
+Albania,ALB,Country or economy,2026-10-01,19057,64.1,130.0,13.1,100.91
+Australia,AUS,Country or economy,2026-10-01,733028,2541.1,5787.9,584.1,100.91
+Austria,AUT,Country or economy,2026-10-01,462816,1394.2,2386.8,240.9,100.91
+Belgium,BEL,Country or economy,2026-10-01,912668,2511.5,4698.5,474.1,100.91
+Brazil,BRA,Country or economy,2026-07-01,605716,1324.2,2454.5,247.7,100.91
+Bulgaria,BGR,Country or economy,2026-10-01,36041,108.0,187.4,18.9,100.91
+Canada,CAN,Country or economy,2026-06-01,1122728,3572.6,8270.2,834.6,100.91
+Chile,CHL,Country or economy,2026-09-01,34523,90.5,183.5,18.5,100.91
+China,CHN,Country or economy,2026-10-01,52901518,130087.5,311635.2,31447.6,100.91
+Colombia,COL,Country or economy,2026-10-01,94095,337.9,726.3,73.3,100.91
+Croatia,HRV,Country or economy,2026-10-01,25969,61.0,113.2,11.4,100.91
+Cyprus,CYP,Country or economy,2026-10-01,10379,26.4,45.2,4.6,100.91
+Czechia,CZE,Country or economy,2026-10-01,126974,291.5,517.1,52.2,100.91
+Denmark,DNK,Country or economy,2026-10-01,853680,3508.2,6760.2,682.2,100.91
+EU,,Region,2026-10-01,15449609,38432.9,69454.0,7008.7,100.91
+Ecuador,ECU,Country or economy,2026-10-01,19183,65.2,132.2,13.3,100.91
+Estonia,EST,Country or economy,2026-10-01,22485,49.9,83.8,8.5,100.91
+Finland,FIN,Country or economy,2026-10-01,429726,987.6,1441.9,145.5,100.91
+France,FRA,Country or economy,2026-10-01,2887838,7257.5,12757.8,1287.4,100.91
+Germany,DEU,Country or economy,2026-10-01,3806370,8756.2,17197.9,1735.5,100.91
+Greece,GRC,Country or economy,2026-10-01,84025,125.3,193.1,19.5,100.91
+Hong Kong (SAR of China),HKG,Country or economy,2026-08-01,175797,597.1,1211.2,122.2,100.91
+Hungary,HUN,Country or economy,2026-10-01,124724,361.9,620.1,62.6,100.91
+Iceland,ISL,Country or economy,2026-10-01,73543,188.1,372.1,37.6,100.91
+India,IND,Country or economy,2026-10-01,677592,1856.4,4493.5,453.4,100.91
+Indonesia,IDN,Country or economy,2026-10-01,336935,1051.7,3216.2,324.5,100.91
+Ireland,IRL,Country or economy,2026-10-01,260261,848.1,1273.4,128.5,100.91
+Israel,ISR,Country or economy,2026-10-01,413190,1064.4,2181.6,220.2,100.91
+Italy,ITA,Country or economy,2026-10-01,980566,1464.0,2707.7,273.2,100.91
+Japan,JPN,Country or economy,2026-10-01,853927,1063.7,2315.6,233.7,100.91
+Latvia,LVA,Country or economy,2026-10-01,27437,83.7,148.8,15.0,100.91
+Lithuania,LTU,Country or economy,2026-10-01,56989,150.7,277.7,28.0,100.91
+Luxembourg,LUX,Country or economy,2026-10-01,67477,234.3,452.0,45.6,100.91
+Malaysia,MYS,Country or economy,2026-10-01,171929,556.4,1122.2,113.2,100.91
+Malta,MLT,Country or economy,2026-10-01,18795,50.8,102.9,10.4,100.91
+Mexico,MEX,Country or economy,2026-09-01,200342,500.1,1109.8,112.0,100.91
+Nepal,NPL,Country or economy,2026-10-01,66838,226.5,459.4,46.4,100.91
+Netherlands,NLD,Country or economy,2026-10-01,1415536,3279.2,5519.1,556.9,100.91
+New Zealand,NZL,Country or economy,2026-10-01,163762,436.9,886.2,89.4,100.91
+Norway,NOR,Country or economy,2026-10-01,1258230,3864.0,6665.9,672.7,100.91
+Peru,PER,Country or economy,2026-10-01,5920,12.8,25.9,2.6,100.91
+Poland,POL,Country or economy,2026-10-01,278855,400.2,679.3,68.5,100.91
+Portugal,PRT,Country or economy,2026-10-01,548591,1339.1,2233.3,225.4,100.91
+Romania,ROU,Country or economy,2026-10-01,92815,207.7,351.4,35.5,100.91
+Singapore,SGP,Country or economy,2026-10-01,74378,238.7,484.2,48.9,100.91
+Slovakia,SVK,Country or economy,2026-10-01,43013,54.5,98.1,9.9,100.91
+Slovenia,SVN,Country or economy,2026-10-01,44740,166.5,302.0,30.5,100.91
+South Africa,ZAF,Country or economy,2026-06-01,15617,33.2,70.4,7.1,100.91
+South Korea,KOR,Country or economy,2026-09-01,1106598,3063.9,6998.6,706.2,100.91
+Spain,ESP,Country or economy,2026-10-01,939783,1960.8,3421.4,345.3,100.91
+Sweden,SWE,Country or economy,2026-10-01,910313,2714.4,4798.8,484.3,100.91
+Switzerland,CHE,Country or economy,2026-10-01,463699,1246.6,2639.6,266.4,100.91
+Taiwan (China),TWN,Country or economy,2026-06-01,160907,520.6,1056.0,106.6,100.91
+Thailand,THA,Country or economy,2026-09-01,550830,1802.9,5042.8,508.9,100.91
+Türkiye,TUR,Country or economy,2026-08-01,509177,1248.0,2867.3,289.3,100.91
+Ukraine,UKR,Country or economy,2026-08-01,227920,774.2,1570.3,158.5,100.91
+United Kingdom,GBR,Country or economy,2026-10-01,3268554,9267.6,18709.0,1888.0,100.91
+United States,USA,Country or economy,2026-10-01,8960049,29901.6,63850.1,6443.2,100.91
+Uruguay,URY,Country or economy,2026-10-01,46823,159.0,322.6,32.6,100.91
+Viet Nam,VNM,Country or economy,2026-09-01,436843,1483.2,3878.6,391.4,100.91
+World,,Region,2026-10-01,92557072,240932.6,536929.8,54182.5,100.91
