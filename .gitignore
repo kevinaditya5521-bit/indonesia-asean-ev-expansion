@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Local database files (rebuilt from data/raw with src/load_data.py)
+data/*.duckdb
+data/*.duckdb.wal
+
+# Power BI temp / OS junk
+*.pbix.bak
+~$*
+.DS_Store
+Thumbs.db
+
+# Editor local settings
+.vscode/
+
+# Power BI: commit the PBIP text files only
+*.pbix
+dashboard/**/.pbi/localSettings.json
+dashboard/**/.pbi/cache.abf
+
+# local working files (study notes, generators, backups)
+_local/
