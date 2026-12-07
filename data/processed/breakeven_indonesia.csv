@@ -1,0 +1,9 @@
+scenario,breakeven_bonus,indonesia_already_first,ev_equivalent_base
+base_weights,-0.04174100293269323,True,0.0
+equal_weights,-0.06470036054086381,True,
+uniform_prior_median,-0.01741278038310562,True,
+uniform_prior_p75,0.031172393852915148,False,
+uniform_prior_p90,0.0939302330697873,False,
+centered_prior_median,-0.03551111641191501,True,
+centered_prior_p75,-0.010148145740324493,True,
+centered_prior_p90,0.011098656354552318,False,

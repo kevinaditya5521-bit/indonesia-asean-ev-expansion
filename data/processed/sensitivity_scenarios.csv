@@ -1,0 +1,21 @@
+scenario,rank1,rank2,margin_1_vs_2,rank_indonesia,rank_thailand,breakeven_bonus_indonesia,test_type
+Dasar (30/20/20/15/15),Indonesia,Thailand,0.04174100293269323,1.0,2.0,0.0,method_scenario
+Bobot rata 20%,Indonesia,Thailand,0.06470036054086381,1.0,2.0,0.0,method_scenario
+Horizon 24 bulan,Indonesia,Thailand,0.0033623313299078195,1.0,2.0,0.0,method_scenario
+Skor tahap harapan (resmi),Indonesia,Thailand,0.08849100293269319,1.0,2.0,0.0,method_scenario
+Model v1 (musiman 1 tahun),Thailand,Indonesia,0.015143786948721205,2.0,1.0,0.015143786948721205,method_scenario
+Naive untuk negara tanpa keunggulan model,Indonesia,Malaysia,0.16976539145966651,1.0,3.0,0.0,method_scenario
+Rentang mentah (tanpa kalibrasi),Indonesia,Thailand,0.06113061035540501,1.0,2.0,0.0,method_scenario
+Forecast dikoreksi bias (dugaan),Indonesia,Viet Nam,0.15154603804194555,1.0,3.0,0.0,method_scenario
+Tanpa tahap adopsi,Indonesia,Thailand,0.04910706227375694,1.0,2.0,0.0,method_scenario
+Normalisasi persen-dari-terbaik,Indonesia,Thailand,0.003384529912171863,1.0,2.0,0.0,method_scenario
+market_size +10 pt,Indonesia,Thailand,0.012511535836010057,,,,one_weight_plus_minus_10
+market_size -10 pt,Indonesia,Thailand,0.07097047002937651,,,,one_weight_plus_minus_10
+growth +10 pt,Indonesia,Thailand,0.07818808293280055,,,,one_weight_plus_minus_10
+growth -10 pt,Indonesia,Thailand,0.005293922932586015,,,,one_weight_plus_minus_10
+headroom +10 pt,Indonesia,Thailand,0.038972478546059786,,,,one_weight_plus_minus_10
+headroom -10 pt,Indonesia,Thailand,0.04450952731932689,,,,one_weight_plus_minus_10
+stage +10 pt,Indonesia,Thailand,0.03683029670531757,,,,one_weight_plus_minus_10
+stage -10 pt,Indonesia,Thailand,0.04665170916006922,,,,one_weight_plus_minus_10
+risk +10 pt,Indonesia,Thailand,0.05253107537299195,,,,one_weight_plus_minus_10
+risk -10 pt,Indonesia,Thailand,0.030950930492394724,,,,one_weight_plus_minus_10

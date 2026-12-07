@@ -1,0 +1,6 @@
+criterion,label,higher_is_better,weight_base,weight_equal,normalisation
+market_size,"Market size (forecast 12m EV, P50)",True,0.3,0.2,min-max
+growth,Growth (forecast 12m vs last 12m),True,0.2,0.2,min-max
+headroom,"Headroom (non-EV sold, last 12m)",True,0.2,0.2,min-max
+stage,Adoption stage (cluster rule score),True,0.15,0.2,rule score (1.0 / 0.5 / 0.0)
+risk,Risk (relative width of calibrated 80% range),False,0.15,0.2,"min-max, inverted"
