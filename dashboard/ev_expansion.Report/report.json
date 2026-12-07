@@ -1,0 +1,270 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"linguisticSchemaSyncVersion\": 0, \"objects\": {\"outspacePane\": [{\"properties\": {\"expanded\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "pods": [],
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ReportSection_market",
+      "displayName": "1. Kondisi pasar (P1, P5)",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 900,
+          "height": 50,
+          "config": "{\"name\": \"bb6a12d91e6e5239b481\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 1000, \"width\": 900, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Kondisi pasar EV ASEAN-5 hari ini: besar, cepat, dan sisa pasar (headroom)\", \"textStyle\": {\"fontSize\": \"16pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 60,
+          "z": 2000,
+          "width": 1240,
+          "height": 26,
+          "config": "{\"name\": \"9dba23b204065055976b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 60, \"z\": 2000, \"width\": 1240, \"height\": 26}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"12 bulan terakhir tiap negara (Thailand & Viet Nam s.d. Sep 2026, lainnya Okt 2026). Data: Ember Monthly EV Sales (CC BY 4.0), diunduh 2026-11-30 · PT Arunika Motor Indonesia adalah perusahaan fiktif\", \"textStyle\": {\"fontSize\": \"8pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1040,
+          "y": 95,
+          "z": 3000,
+          "width": 220,
+          "height": 300,
+          "config": "{\"name\": \"02ce9e54ff40541b8b49\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1040, \"y\": 95, \"z\": 3000, \"width\": 220, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Country.area\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Negara'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"selection\": [{\"properties\": {\"singleSelect\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"selectAllCheckboxEnabled\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 95,
+          "z": 4000,
+          "width": 330,
+          "height": 100,
+          "config": "{\"name\": \"05f7269f5bd55a00ac84\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 95, \"z\": 4000, \"width\": 330, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"market_snapshot.EV 12 bln\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"market_snapshot\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"EV 12 bln\"}, \"Name\": \"market_snapshot.EV 12 bln\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'EV terjual, 12 bulan'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 360,
+          "y": 95,
+          "z": 5000,
+          "width": 330,
+          "height": 100,
+          "config": "{\"name\": \"74907100f95152a3a494\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 360, \"y\": 95, \"z\": 5000, \"width\": 330, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"market_snapshot.Pangsa EV 12 bln\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"market_snapshot\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Pangsa EV 12 bln\"}, \"Name\": \"market_snapshot.Pangsa EV 12 bln\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pangsa EV dari mobil baru'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 700,
+          "y": 95,
+          "z": 6000,
+          "width": 330,
+          "height": 100,
+          "config": "{\"name\": \"255893c7e06b52099307\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 700, \"y\": 95, \"z\": 6000, \"width\": 330, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"market_snapshot.Headroom 12 bln\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"market_snapshot\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Headroom 12 bln\"}, \"Name\": \"market_snapshot.Headroom 12 bln\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Headroom: mobil non-EV terjual'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 205,
+          "z": 7000,
+          "width": 500,
+          "height": 250,
+          "config": "{\"name\": \"f139151aa30c5a1d9f09\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 205, \"z\": 7000, \"width\": 500, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Country.area\", \"active\": true}], \"Y\": [{\"queryRef\": \"market_snapshot.EV 12 bln\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"market_snapshot\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"EV 12 bln\"}, \"Name\": \"market_snapshot.EV 12 bln\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P1 · Besar pasar EV (12 bulan)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 530,
+          "y": 205,
+          "z": 8000,
+          "width": 500,
+          "height": 250,
+          "config": "{\"name\": \"dfac8098c928585f8415\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 530, \"y\": 205, \"z\": 8000, \"width\": 500, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Country.area\", \"active\": true}], \"Y\": [{\"queryRef\": \"market_snapshot.Headroom 12 bln\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"market_snapshot\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Headroom 12 bln\"}, \"Name\": \"market_snapshot.Headroom 12 bln\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P5 · Headroom: mobil non-EV yang masih terjual'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 465,
+          "z": 9000,
+          "width": 1010,
+          "height": 245,
+          "config": "{\"name\": \"7803266cb8275c5caed9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 465, \"z\": 9000, \"width\": 1010, \"height\": 245}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Calendar.month\", \"active\": true}], \"Series\": [{\"queryRef\": \"Country.area\"}], \"Y\": [{\"queryRef\": \"ev_monthly.Pangsa EV rolling 12 bln\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Calendar\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"ev_monthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"month\"}, \"Name\": \"Calendar.month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Pangsa EV rolling 12 bln\"}, \"Name\": \"ev_monthly.Pangsa EV rolling 12 bln\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P1 · Tren pangsa EV (rolling 12 bulan); World = rata-rata dunia'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1040,
+          "y": 405,
+          "z": 10000,
+          "width": 220,
+          "height": 305,
+          "config": "{\"name\": \"980626dea57f557d8ba5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1040, \"y\": 405, \"z\": 10000, \"width\": 220, \"height\": 305}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Country.area\"}, {\"queryRef\": \"market_snapshot.Pertumbuhan EV 12 bln\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"market_snapshot\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Pertumbuhan EV 12 bln\"}, \"Name\": \"market_snapshot.Pertumbuhan EV 12 bln\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P1 · Pertumbuhan 12 bln'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection_forecast",
+      "displayName": "2. Forecast 12–24 bulan (P2)",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 900,
+          "height": 50,
+          "config": "{\"name\": \"05617e62cbf953eca10a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 1000, \"width\": 900, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Perkiraan pasar EV 12–24 bulan dan seberapa yakin kita\", \"textStyle\": {\"fontSize\": \"16pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 60,
+          "z": 2000,
+          "width": 1240,
+          "height": 26,
+          "config": "{\"name\": \"8ac2dd3947c55b3a9bac\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 60, \"z\": 2000, \"width\": 1240, \"height\": 26}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Global XGBoost (model v2) dilatih dengan 57 negara; rentang 80% dikalibrasi per negara. Pilih satu negara di slicer untuk melihat rentang P10–P90. Data: Ember Monthly EV Sales (CC BY 4.0), diunduh 2026-11-30 · PT Arunika Motor Indonesia adalah perusahaan fiktif\", \"textStyle\": {\"fontSize\": \"8pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1040,
+          "y": 95,
+          "z": 3000,
+          "width": 220,
+          "height": 300,
+          "config": "{\"name\": \"e5e789b030f15b89b542\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1040, \"y\": 95, \"z\": 3000, \"width\": 220, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Country.area\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Negara'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"selection\": [{\"properties\": {\"singleSelect\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"selectAllCheckboxEnabled\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 95,
+          "z": 4000,
+          "width": 1010,
+          "height": 330,
+          "config": "{\"name\": \"b00b0a9ca7d4545d9710\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 95, \"z\": 4000, \"width\": 1010, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Calendar.month\", \"active\": true}], \"Y\": [{\"queryRef\": \"forecast_monthly.EV aktual\"}, {\"queryRef\": \"forecast_monthly.Forecast P10\"}, {\"queryRef\": \"forecast_monthly.Forecast P50\"}, {\"queryRef\": \"forecast_monthly.Forecast P90\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Calendar\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"forecast_monthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"month\"}, \"Name\": \"Calendar.month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"EV aktual\"}, \"Name\": \"forecast_monthly.EV aktual\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast P10\"}, \"Name\": \"forecast_monthly.Forecast P10\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast P50\"}, \"Name\": \"forecast_monthly.Forecast P50\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast P90\"}, \"Name\": \"forecast_monthly.Forecast P90\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P2 · EV per bulan: aktual vs forecast (P10 / P50 / P90) — pilih satu negara'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 435,
+          "z": 5000,
+          "width": 620,
+          "height": 275,
+          "config": "{\"name\": \"44b4416f8103593fb575\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 435, \"z\": 5000, \"width\": 620, \"height\": 275}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Country.area\"}, {\"queryRef\": \"forecast_summary.Forecast 12 bln P10\"}, {\"queryRef\": \"forecast_summary.Forecast 12 bln P50\"}, {\"queryRef\": \"forecast_summary.Forecast 12 bln P90\"}, {\"queryRef\": \"forecast_summary.Pertumbuhan forecast\"}, {\"queryRef\": \"forecast_summary.Lebar rentang relatif\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"forecast_summary\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast 12 bln P10\"}, \"Name\": \"forecast_summary.Forecast 12 bln P10\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast 12 bln P50\"}, \"Name\": \"forecast_summary.Forecast 12 bln P50\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast 12 bln P90\"}, \"Name\": \"forecast_summary.Forecast 12 bln P90\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Pertumbuhan forecast\"}, \"Name\": \"forecast_summary.Pertumbuhan forecast\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Lebar rentang relatif\"}, \"Name\": \"forecast_summary.Lebar rentang relatif\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P2 · Forecast 12 bulan ke depan (rentang 80%)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 435,
+          "z": 6000,
+          "width": 610,
+          "height": 275,
+          "config": "{\"name\": \"bf6af5a9e7ce5e73add7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 435, \"z\": 6000, \"width\": 610, \"height\": 275}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Country.area\", \"active\": true}], \"Series\": [{\"queryRef\": \"backtest_metrics.model\"}], \"Y\": [{\"queryRef\": \"backtest_metrics.MAPE 1-12 bln\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"backtest_metrics\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"model\"}, \"Name\": \"backtest_metrics.model\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"MAPE 1-12 bln\"}, \"Name\": \"backtest_metrics.MAPE 1-12 bln\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P2 · Error backtest (MAPE): model vs dua baseline — lebih pendek = lebih baik'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection_score",
+      "displayName": "3. Skor & rekomendasi (P3, P4)",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 1240,
+          "height": 50,
+          "config": "{\"name\": \"c0176fc7023d5a02803b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 1000, \"width\": 1240, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Rekomendasi: perkuat Indonesia — dari data pasar Indonesia & Thailand seri statistik; Indonesia hampir selalu 2 besar\", \"textStyle\": {\"fontSize\": \"15pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 60,
+          "z": 2000,
+          "width": 1240,
+          "height": 26,
+          "config": "{\"name\": \"138264e276685d729395\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 60, \"z\": 2000, \"width\": 1240, \"height\": 26}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Rekomendasi bertumpu pada keunggulan pasar sendiri (asumsi, belum diukur). Bobot dasar: besar pasar 30%, pertumbuhan 20%, headroom 20%, tahap adopsi 15%, risiko 15%. Data: Ember Monthly EV Sales (CC BY 4.0), diunduh 2026-11-30 · PT Arunika Motor Indonesia adalah perusahaan fiktif\", \"textStyle\": {\"fontSize\": \"8pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 95,
+          "z": 3000,
+          "width": 620,
+          "height": 300,
+          "config": "{\"name\": \"de1d8d174349510c8018\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 95, \"z\": 3000, \"width\": 620, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"barChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Country.area\", \"active\": true}], \"Y\": [{\"queryRef\": \"priority_scores.Kontribusi besar pasar\"}, {\"queryRef\": \"priority_scores.Kontribusi pertumbuhan\"}, {\"queryRef\": \"priority_scores.Kontribusi headroom\"}, {\"queryRef\": \"priority_scores.Kontribusi tahap adopsi\"}, {\"queryRef\": \"priority_scores.Kontribusi risiko rendah\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"priority_scores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Kontribusi besar pasar\"}, \"Name\": \"priority_scores.Kontribusi besar pasar\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Kontribusi pertumbuhan\"}, \"Name\": \"priority_scores.Kontribusi pertumbuhan\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Kontribusi headroom\"}, \"Name\": \"priority_scores.Kontribusi headroom\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Kontribusi tahap adopsi\"}, \"Name\": \"priority_scores.Kontribusi tahap adopsi\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Kontribusi risiko rendah\"}, \"Name\": \"priority_scores.Kontribusi risiko rendah\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P4 · Skor prioritas (bobot dasar) = jumlah kontribusi kriteria'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 95,
+          "z": 4000,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\": \"99de6db070de587aa5c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 95, \"z\": 4000, \"width\": 610, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Country.area\", \"active\": true}], \"Y\": [{\"queryRef\": \"priority_scores.Peringkat 1 (prior seragam)\"}, {\"queryRef\": \"priority_scores.Peringkat 1 (prior terpusat)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"priority_scores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Peringkat 1 (prior seragam)\"}, \"Name\": \"priority_scores.Peringkat 1 (prior seragam)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Peringkat 1 (prior terpusat)\"}, \"Name\": \"priority_scores.Peringkat 1 (prior terpusat)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P4 · Seberapa sering peringkat 1 dari 10.000 kombinasi bobot (dua prior)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 405,
+          "z": 5000,
+          "width": 300,
+          "height": 120,
+          "config": "{\"name\": \"e2da05bd70d15db5a751\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 405, \"z\": 5000, \"width\": 300, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"forecast_uncertainty.P(ID>TH) independen\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"forecast_uncertainty\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"P(ID>TH) independen\"}, \"Name\": \"forecast_uncertainty.P(ID>TH) independen\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P(Indonesia > Thailand), error independen'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 535,
+          "z": 6000,
+          "width": 300,
+          "height": 120,
+          "config": "{\"name\": \"c1faff99114352a4b763\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 535, \"z\": 6000, \"width\": 300, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"forecast_uncertainty.P(ID>TH) guncangan bersama\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"forecast_uncertainty\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"P(ID>TH) guncangan bersama\"}, \"Name\": \"forecast_uncertainty.P(ID>TH) guncangan bersama\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P(Indonesia > Thailand), guncangan bersama'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 405,
+          "z": 7000,
+          "width": 420,
+          "height": 305,
+          "config": "{\"name\": \"ba8c3036417756a3bbc7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 405, \"z\": 7000, \"width\": 420, \"height\": 305}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Country.area\"}, {\"queryRef\": \"priority_scores.Skor\"}, {\"queryRef\": \"priority_scores.Skor bobot rata\"}, {\"queryRef\": \"priority_scores.2 besar (prior seragam)\"}, {\"queryRef\": \"priority_scores.2 besar (prior terpusat)\"}, {\"queryRef\": \"priority_scores.stage_label\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Country\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"priority_scores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"area\"}, \"Name\": \"Country.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Skor\"}, \"Name\": \"priority_scores.Skor\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Skor bobot rata\"}, \"Name\": \"priority_scores.Skor bobot rata\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"2 besar (prior seragam)\"}, \"Name\": \"priority_scores.2 besar (prior seragam)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"2 besar (prior terpusat)\"}, \"Name\": \"priority_scores.2 besar (prior terpusat)\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"stage_label\"}, \"Name\": \"priority_scores.stage_label\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P3 & P4 · Ringkasan per negara (tahap adopsi dari clustering)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 760,
+          "y": 405,
+          "z": 8000,
+          "width": 500,
+          "height": 305,
+          "config": "{\"name\": \"e55084b6779a5465be5e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 760, \"y\": 405, \"z\": 8000, \"width\": 500, \"height\": 305}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"sensitivity_scenarios.scenario\"}, {\"queryRef\": \"sensitivity_scenarios.rank1\"}, {\"queryRef\": \"sensitivity_scenarios.rank2\"}, {\"queryRef\": \"sensitivity_scenarios.margin_1_vs_2\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"sensitivity_scenarios\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"scenario\"}, \"Name\": \"sensitivity_scenarios.scenario\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rank1\"}, \"Name\": \"sensitivity_scenarios.rank1\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rank2\"}, \"Name\": \"sensitivity_scenarios.rank2\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"margin_1_vs_2\"}, \"Name\": \"sensitivity_scenarios.margin_1_vs_2\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P4 · Uji sensitivitas: pemenang per skenario'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 662,
+          "z": 9000,
+          "width": 300,
+          "height": 50,
+          "config": "{\"name\": \"581c25f5741758bc95fc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 662, \"z\": 9000, \"width\": 300, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"P ≈ 50% berarti lempar koin: selisih skor lebih kecil dari ketidakpastian forecast.\", \"textStyle\": {\"fontSize\": \"8pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "filters": "[]"
+}

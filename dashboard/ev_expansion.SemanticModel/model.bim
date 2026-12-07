@@ -1,0 +1,853 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Country",
+        "columns": [
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none",
+            "sortByColumn": "sort_order"
+          },
+          {
+            "name": "sort_order",
+            "dataType": "int64",
+            "sourceColumn": "sort_order",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "group",
+            "dataType": "string",
+            "sourceColumn": "group",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Country",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [area = text, sort_order = Int64.Type, group = text], {{\"Indonesia\", 1, \"ASEAN\"}, {\"Thailand\", 2, \"ASEAN\"}, {\"Viet Nam\", 3, \"ASEAN\"}, {\"Malaysia\", 4, \"ASEAN\"}, {\"Singapore\", 5, \"ASEAN\"}, {\"World\", 6, \"Acuan\"}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Calendar",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "formatString": "mmm yyyy"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Months = List.Transform({0..131}, each Date.AddMonths(#date(2018, 1, 1), _)),",
+                "    AsTable = Table.FromList(Months, Splitter.SplitByNothing(), {\"month\"}),",
+                "    Typed = Table.TransformColumnTypes(AsTable, {{\"month\", type date}}),",
+                "    WithYear = Table.AddColumn(Typed, \"year\", each Date.Year([month]), Int64.Type)",
+                "in",
+                "    WithYear"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "market_snapshot",
+        "columns": [
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latest_month",
+            "dataType": "dateTime",
+            "sourceColumn": "latest_month",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "ev_registrations_12m",
+            "dataType": "double",
+            "sourceColumn": "ev_registrations_12m",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "all_registrations_12m",
+            "dataType": "double",
+            "sourceColumn": "all_registrations_12m",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ev_share_12m",
+            "dataType": "double",
+            "sourceColumn": "ev_share_12m",
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "ev_growth_12m",
+            "dataType": "double",
+            "sourceColumn": "ev_growth_12m",
+            "summarizeBy": "none",
+            "formatString": "0%"
+          },
+          {
+            "name": "ev_yoy_std_6m",
+            "dataType": "double",
+            "sourceColumn": "ev_yoy_std_6m",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "headroom_12m",
+            "dataType": "double",
+            "sourceColumn": "headroom_12m",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "market_snapshot",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"market_snapshot.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"area\", \"latest_month\", \"ev_registrations_12m\", \"all_registrations_12m\", \"ev_share_12m\", \"ev_growth_12m\", \"ev_yoy_std_6m\", \"headroom_12m\"}),",
+                "    Blanks = Table.ReplaceValue(Selected, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"area\", type text}, {\"latest_month\", type date}, {\"ev_registrations_12m\", type number}, {\"all_registrations_12m\", type number}, {\"ev_share_12m\", type number}, {\"ev_growth_12m\", type number}, {\"ev_yoy_std_6m\", type number}, {\"headroom_12m\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "EV 12 bln",
+            "expression": "SUM(market_snapshot[ev_registrations_12m])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total mobil 12 bln",
+            "expression": "SUM(market_snapshot[all_registrations_12m])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Pangsa EV 12 bln",
+            "expression": "DIVIDE([EV 12 bln], [Total mobil 12 bln])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Headroom 12 bln",
+            "expression": "SUM(market_snapshot[headroom_12m])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Pertumbuhan EV 12 bln",
+            "expression": "AVERAGE(market_snapshot[ev_growth_12m])",
+            "formatString": "0%"
+          }
+        ]
+      },
+      {
+        "name": "ev_monthly",
+        "columns": [
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "ev_registrations",
+            "dataType": "double",
+            "sourceColumn": "ev_registrations",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "all_registrations",
+            "dataType": "double",
+            "sourceColumn": "all_registrations",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ev_share_roll12",
+            "dataType": "double",
+            "sourceColumn": "ev_share_roll12",
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ev_monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"ev_monthly_asean.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"area\", \"month\", \"ev_registrations\", \"all_registrations\", \"ev_share_roll12\"}),",
+                "    Blanks = Table.ReplaceValue(Selected, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"area\", type text}, {\"month\", type date}, {\"ev_registrations\", type number}, {\"all_registrations\", type number}, {\"ev_share_roll12\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "EV bulanan",
+            "expression": "SUM(ev_monthly[ev_registrations])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Pangsa EV rolling 12 bln",
+            "expression": "AVERAGE(ev_monthly[ev_share_roll12])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "forecast_monthly",
+        "columns": [
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "series",
+            "dataType": "string",
+            "sourceColumn": "series",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "actual",
+            "dataType": "double",
+            "sourceColumn": "actual",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "h",
+            "dataType": "double",
+            "sourceColumn": "h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "p10",
+            "dataType": "double",
+            "sourceColumn": "p10",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "p50",
+            "dataType": "double",
+            "sourceColumn": "p50",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "p90",
+            "dataType": "double",
+            "sourceColumn": "p90",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "forecast_monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"forecast_monthly.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"area\", \"month\", \"series\", \"actual\", \"h\", \"p10\", \"p50\", \"p90\"}),",
+                "    Blanks = Table.ReplaceValue(Selected, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"area\", type text}, {\"month\", type date}, {\"series\", type text}, {\"actual\", type number}, {\"h\", type number}, {\"p10\", type number}, {\"p50\", type number}, {\"p90\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "EV aktual",
+            "expression": "SUM(forecast_monthly[actual])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Forecast P50",
+            "expression": "SUM(forecast_monthly[p50])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Forecast P10",
+            "expression": "SUM(forecast_monthly[p10])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Forecast P90",
+            "expression": "SUM(forecast_monthly[p90])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "forecast_summary",
+        "columns": [
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "actual_ev_12m",
+            "dataType": "double",
+            "sourceColumn": "actual_ev_12m",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "f12_p10",
+            "dataType": "double",
+            "sourceColumn": "f12_p10",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "f12_p50",
+            "dataType": "double",
+            "sourceColumn": "f12_p50",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "f12_p90",
+            "dataType": "double",
+            "sourceColumn": "f12_p90",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "f12_growth",
+            "dataType": "double",
+            "sourceColumn": "f12_growth",
+            "summarizeBy": "none",
+            "formatString": "0%"
+          },
+          {
+            "name": "f12_rel_width",
+            "dataType": "double",
+            "sourceColumn": "f12_rel_width",
+            "summarizeBy": "none",
+            "formatString": "0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "forecast_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"forecast_summary.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"area\", \"actual_ev_12m\", \"f12_p10\", \"f12_p50\", \"f12_p90\", \"f12_growth\", \"f12_rel_width\"}),",
+                "    Blanks = Table.ReplaceValue(Selected, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"area\", type text}, {\"actual_ev_12m\", type number}, {\"f12_p10\", type number}, {\"f12_p50\", type number}, {\"f12_p90\", type number}, {\"f12_growth\", type number}, {\"f12_rel_width\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Forecast 12 bln P50",
+            "expression": "SUM(forecast_summary[f12_p50])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Forecast 12 bln P10",
+            "expression": "SUM(forecast_summary[f12_p10])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Forecast 12 bln P90",
+            "expression": "SUM(forecast_summary[f12_p90])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Pertumbuhan forecast",
+            "expression": "AVERAGE(forecast_summary[f12_growth])",
+            "formatString": "0%"
+          },
+          {
+            "name": "Lebar rentang relatif",
+            "expression": "AVERAGE(forecast_summary[f12_rel_width])",
+            "formatString": "0%"
+          }
+        ]
+      },
+      {
+        "name": "backtest_metrics",
+        "columns": [
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model",
+            "dataType": "string",
+            "sourceColumn": "model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "horizon",
+            "dataType": "string",
+            "sourceColumn": "horizon",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mape",
+            "dataType": "double",
+            "sourceColumn": "mape",
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "backtest_metrics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"backtest_metrics.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"area\", \"model\", \"horizon\", \"mape\"}),",
+                "    Blanks = Table.ReplaceValue(Selected, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"area\", type text}, {\"model\", type text}, {\"horizon\", type text}, {\"mape\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "MAPE 1-12 bln",
+            "expression": "CALCULATE(AVERAGE(backtest_metrics[mape]), backtest_metrics[horizon] = \"1-12\")",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "priority_scores",
+        "columns": [
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "score",
+            "dataType": "double",
+            "sourceColumn": "score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rank",
+            "dataType": "int64",
+            "sourceColumn": "rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "score_equal",
+            "dataType": "double",
+            "sourceColumn": "score_equal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contrib_market_size",
+            "dataType": "double",
+            "sourceColumn": "contrib_market_size",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contrib_growth",
+            "dataType": "double",
+            "sourceColumn": "contrib_growth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contrib_headroom",
+            "dataType": "double",
+            "sourceColumn": "contrib_headroom",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contrib_stage",
+            "dataType": "double",
+            "sourceColumn": "contrib_stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contrib_risk",
+            "dataType": "double",
+            "sourceColumn": "contrib_risk",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mc_share_rank1",
+            "dataType": "double",
+            "sourceColumn": "mc_share_rank1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mc_share_top2",
+            "dataType": "double",
+            "sourceColumn": "mc_share_top2",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mc_centered_share_rank1",
+            "dataType": "double",
+            "sourceColumn": "mc_centered_share_rank1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mc_centered_share_top2",
+            "dataType": "double",
+            "sourceColumn": "mc_centered_share_top2",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage_label",
+            "dataType": "string",
+            "sourceColumn": "stage_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage_score_expected",
+            "dataType": "double",
+            "sourceColumn": "stage_score_expected",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "priority_scores",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"priority_scores.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"area\", \"score\", \"rank\", \"score_equal\", \"contrib_market_size\", \"contrib_growth\", \"contrib_headroom\", \"contrib_stage\", \"contrib_risk\", \"mc_share_rank1\", \"mc_share_top2\", \"mc_centered_share_rank1\", \"mc_centered_share_top2\", \"stage_label\", \"stage_score_expected\"}),",
+                "    Blanks = Table.ReplaceValue(Selected, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"area\", type text}, {\"score\", type number}, {\"rank\", Int64.Type}, {\"score_equal\", type number}, {\"contrib_market_size\", type number}, {\"contrib_growth\", type number}, {\"contrib_headroom\", type number}, {\"contrib_stage\", type number}, {\"contrib_risk\", type number}, {\"mc_share_rank1\", type number}, {\"mc_share_top2\", type number}, {\"mc_centered_share_rank1\", type number}, {\"mc_centered_share_top2\", type number}, {\"stage_label\", type text}, {\"stage_score_expected\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Skor",
+            "expression": "SUM(priority_scores[score])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Skor bobot rata",
+            "expression": "SUM(priority_scores[score_equal])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Kontribusi besar pasar",
+            "expression": "SUM(priority_scores[contrib_market_size])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Kontribusi pertumbuhan",
+            "expression": "SUM(priority_scores[contrib_growth])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Kontribusi headroom",
+            "expression": "SUM(priority_scores[contrib_headroom])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Kontribusi tahap adopsi",
+            "expression": "SUM(priority_scores[contrib_stage])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Kontribusi risiko rendah",
+            "expression": "SUM(priority_scores[contrib_risk])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Peringkat 1 (prior seragam)",
+            "expression": "SUM(priority_scores[mc_share_rank1])",
+            "formatString": "0%"
+          },
+          {
+            "name": "Peringkat 1 (prior terpusat)",
+            "expression": "SUM(priority_scores[mc_centered_share_rank1])",
+            "formatString": "0%"
+          },
+          {
+            "name": "2 besar (prior seragam)",
+            "expression": "SUM(priority_scores[mc_share_top2])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "2 besar (prior terpusat)",
+            "expression": "SUM(priority_scores[mc_centered_share_top2])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "sensitivity_scenarios",
+        "columns": [
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rank1",
+            "dataType": "string",
+            "sourceColumn": "rank1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rank2",
+            "dataType": "string",
+            "sourceColumn": "rank2",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "margin_1_vs_2",
+            "dataType": "double",
+            "sourceColumn": "margin_1_vs_2",
+            "summarizeBy": "none",
+            "formatString": "0.000"
+          },
+          {
+            "name": "test_type",
+            "dataType": "string",
+            "sourceColumn": "test_type",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "sensitivity_scenarios",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"sensitivity_scenarios.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"scenario\", \"rank1\", \"rank2\", \"margin_1_vs_2\", \"test_type\"}),",
+                "    Blanks = Table.ReplaceValue(Selected, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"scenario\", type text}, {\"rank1\", type text}, {\"rank2\", type text}, {\"margin_1_vs_2\", type number}, {\"test_type\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "forecast_uncertainty",
+        "columns": [
+          {
+            "name": "correlation",
+            "dataType": "string",
+            "sourceColumn": "correlation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "p_indonesia_beats_thailand",
+            "dataType": "double",
+            "sourceColumn": "p_indonesia_beats_thailand",
+            "summarizeBy": "none",
+            "formatString": "0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "forecast_uncertainty",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"forecast_uncertainty_scores.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"correlation\", \"p_indonesia_beats_thailand\"}),",
+                "    Blanks = Table.ReplaceValue(Selected, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"correlation\", type text}, {\"p_indonesia_beats_thailand\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "P(ID>TH) independen",
+            "expression": "CALCULATE(MAX(forecast_uncertainty[p_indonesia_beats_thailand]), forecast_uncertainty[correlation] = \"independent\")",
+            "formatString": "0%"
+          },
+          {
+            "name": "P(ID>TH) guncangan bersama",
+            "expression": "CALCULATE(MAX(forecast_uncertainty[p_indonesia_beats_thailand]), forecast_uncertainty[correlation] = \"common_shock\")",
+            "formatString": "0%"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "de550793-d2e7-5664-8d28-3d9ee2386461",
+        "fromTable": "market_snapshot",
+        "fromColumn": "area",
+        "toTable": "Country",
+        "toColumn": "area"
+      },
+      {
+        "name": "377f1f5a-9dac-556e-8e63-8505aeccfcd5",
+        "fromTable": "ev_monthly",
+        "fromColumn": "area",
+        "toTable": "Country",
+        "toColumn": "area"
+      },
+      {
+        "name": "0bee5439-b073-5730-b641-74e7e92a4b22",
+        "fromTable": "ev_monthly",
+        "fromColumn": "month",
+        "toTable": "Calendar",
+        "toColumn": "month"
+      },
+      {
+        "name": "9786ed13-9077-55bb-af21-ddbdd88c5322",
+        "fromTable": "forecast_monthly",
+        "fromColumn": "area",
+        "toTable": "Country",
+        "toColumn": "area"
+      },
+      {
+        "name": "4d8d8567-c0f9-5894-a5f8-27fea9b9e4e7",
+        "fromTable": "forecast_monthly",
+        "fromColumn": "month",
+        "toTable": "Calendar",
+        "toColumn": "month"
+      },
+      {
+        "name": "06c61743-fcd1-5e82-8bd0-a377a6b93a46",
+        "fromTable": "forecast_summary",
+        "fromColumn": "area",
+        "toTable": "Country",
+        "toColumn": "area"
+      },
+      {
+        "name": "9a7a2d92-b6e5-5e76-8677-7e18afd2b9f0",
+        "fromTable": "backtest_metrics",
+        "fromColumn": "area",
+        "toTable": "Country",
+        "toColumn": "area"
+      },
+      {
+        "name": "f2629c72-6cd9-559a-b613-5c72da46d694",
+        "fromTable": "priority_scores",
+        "fromColumn": "area",
+        "toTable": "Country",
+        "toColumn": "area"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\Users\\kevin\\Downloads\\asean-ev-market-intelligence\\data\\processed\\\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"Country\", \"Calendar\", \"market_snapshot\", \"ev_monthly\", \"forecast_monthly\", \"forecast_summary\", \"backtest_metrics\", \"priority_scores\", \"sensitivity_scenarios\", \"forecast_uncertainty\"]"
+      }
+    ]
+  }
+}
