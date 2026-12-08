@@ -80,6 +80,10 @@ semantic model with 10 tables, 8 relationships and 30 DAX measures, plus a 3-pag
 See the [dashboard guide](dashboard/README.md) for opening, the data-folder parameter and screenshots.
 The `.pbix` file is not committed.
 
+![Dashboard page 1: market today](dashboard/screenshots/01-market-today.png)
+![Dashboard page 2: forecast](dashboard/screenshots/02-forecast.png)
+![Dashboard page 3: score and recommendation](dashboard/screenshots/03-recommendation.png)
+
 ## Repository structure
 
 ```

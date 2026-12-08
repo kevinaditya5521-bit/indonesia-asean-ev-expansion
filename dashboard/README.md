@@ -3,9 +3,6 @@
 The dashboard is stored as a **PBIP (Power BI Project)**: a set of text (JSON) files instead of one binary `.pbix` file,
 so it can be reviewed and diffed in git. The `.pbix` file is **not** committed (it is in `.gitignore`).
 
-> **Note:** the PBIP files are validated as JSON, and every column and measure used by a visual exists in the model,
-> but the report has not yet been opened in Power BI Desktop. If a visual fails, see section 6.
-
 Labels on the report pages and the measure names are in Indonesian, because the dashboard is written for an Indonesian audience.
 
 ---
@@ -21,7 +18,7 @@ dashboard/
 ├── ev_expansion.Report/
 │   ├── definition.pbir
 │   └── report.json                        ← 3 report pages
-├── screenshots/                           ← the 3 screenshots
+├── screenshots/                           ← one screenshot per page (01-market-today, 02-forecast, 03-recommendation)
 └── README.md                              ← this file
 ```
 
@@ -56,6 +53,10 @@ All numbers are computed in Python/SQL. The dashboard only **displays** them, so
 
 Every page shows **"Data: Ember (CC BY 4.0)"** and a note that the company is fictional.
 
+![Page 1: market today](screenshots/01-market-today.png)
+![Page 2: forecast](screenshots/02-forecast.png)
+![Page 3: score and recommendation](screenshots/03-recommendation.png)
+
 ## 4. How to open
 
 1. Open **Power BI Desktop**, then **File → Open → Browse** → select `dashboard\ev_expansion.pbip`.
@@ -75,11 +76,11 @@ Every page shows **"Data: Ember (CC BY 4.0)"** and a note that the company is fi
    - **Page 2:** select **Indonesia** in the slicer, so the P10/P50/P90 lines are readable.
    - **Page 3:** leave as is.
 3. Press **Win + Shift + S**, select the report canvas, open the capture in Snipping Tool and **Save as PNG**:
-   - `dashboard/screenshots/01_kondisi_pasar.png`
-   - `dashboard/screenshots/02_forecast.png`
-   - `dashboard/screenshots/03_skor_rekomendasi.png`
+   - `dashboard/screenshots/01-market-today.png`
+   - `dashboard/screenshots/02-forecast.png`
+   - `dashboard/screenshots/03-recommendation.png`
 4. Alternative: **File → Export → Export to PDF**, then take the screenshots from the PDF.
-5. Add the screenshots to the main README (section *Dashboard*).
+5. Keep the same file names: the main README and this guide already show them.
 
 ## 6. Troubleshooting
 
